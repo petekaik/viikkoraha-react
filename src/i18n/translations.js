@@ -45,8 +45,7 @@ export const translations = {
       },
       mobilepay: {
         pay: 'Maksa {amount} € — {name}',
-        clipboardTitle: 'Summa ja puhelinnumero kopioitu!',
-        instruction: 'Liitä puhelinnumero MobilePayn Saaja-kenttään ja summa Summa-kenttään.',
+        fallback: 'MobilePay ei auennut automaattisesti — avaa sovellus manuaalisesti ja syötä summa {amount} € sekä puhelinnumero {phone}.',
       },
       home: {
         added: 'Viikkorahaa lisätty',
@@ -223,8 +222,7 @@ export const translations = {
       },
       mobilepay: {
         pay: 'Betala {amount} € — {name}',
-        clipboardTitle: 'Summan och telefonnumret kopierat!',
-        instruction: 'Klistra in telefonnumret i MobilePays Mottagare-fält och summan i Belopp-fältet.',
+        fallback: 'MobilePay öppnades inte automatiskt — öppna appen manuellt och ange summan {amount} € samt telefonnummer {phone}.',
       },
       home: {
         added: 'Veckopeng tillagd',
@@ -401,8 +399,7 @@ export const translations = {
       },
       mobilepay: {
         pay: 'Pay {amount} € — {name}',
-        clipboardTitle: 'Amount and phone number copied!',
-        instruction: 'Paste the phone number into MobilePay recipient field and amount into the sum field.',
+        fallback: 'MobilePay did not open automatically — open the app manually and enter amount {amount} € and phone number {phone}.',
       },
       home: {
         added: 'Chore added',
