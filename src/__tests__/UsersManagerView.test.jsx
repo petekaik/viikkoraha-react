@@ -47,7 +47,6 @@ vi.mock('../i18n/useTranslation', () => ({
         'ui.admin.users.confirmDelete': `Poistetaanko "${params?.name || ''}"?`,
         'ui.admin.users.editLabel': `Muokkaa käyttäjää ${params?.name || ''}`,
         'ui.admin.users.deleteLabel': `Poista käyttäjä ${params?.name || ''}`,
-        'ui.admin.users.phoneLabel': 'Puhelinnumero (MobilePay)',
         'ui.unknownUser': 'Käyttäjä',
       };
       return fi[key] || key;
@@ -176,7 +175,7 @@ describe('UsersManagerView', () => {
 
     await waitFor(() => {
       expect(mockSaveUsers).toHaveBeenCalledWith([
-        { email: 'liisa@example.com', name: 'Liisa', role: 'child', phone: '' },
+        { email: 'liisa@example.com', name: 'Liisa', role: 'child' },
       ]);
     });
   });
@@ -272,7 +271,7 @@ describe('UsersManagerView', () => {
 
     await waitFor(() => {
       expect(mockSaveUsers).toHaveBeenCalledWith([
-        { email: 'liisa@example.com', name: 'Liisa K.', role: 'parent', phone: '' },
+        { email: 'liisa@example.com', name: 'Liisa K.', role: 'parent' },
       ]);
     });
   });

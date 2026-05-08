@@ -261,7 +261,6 @@ export default function DashboardView() {
                 onDelete={isParent ? handleDelete : undefined}
                 isParent={isParent}
                 userName={user?.name}
-                childrenMap={isParent ? new Map(children.map(c => [c.email, c])) : null}
               />
             )}
           </>

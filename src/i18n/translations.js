@@ -13,7 +13,7 @@ export const translations = {
     choreHeaders: ['ID', 'Kuvaus', 'Arvo', 'Näyttönimi'],
     bookingHeaders: ['Aikaleima', 'Askare-ID', 'Kuvaus', 'Arvo', 'Käyttäjä', 'Tila', 'Hyväksyjä', 'Hyväksytty', 'Sähköposti'],
     sumHeaders: ['Tyyppi', 'Määrä'],
-    userHeaders: ['Sähköposti', 'Nimi', 'Rooli', 'Puhelin'],
+    userHeaders: ['Sähköposti', 'Nimi', 'Rooli'],
     ui: {
       app: {
         tagline: 'Kotitöiden seurantaan ja viikkorahan hallintaan',
@@ -41,11 +41,6 @@ export const translations = {
         taskHistory: 'Tehtävähistoria',
         loading: 'Ladataan...',
         refreshing: 'Päivitetään...',
-        payWithMobilepay: '📱 Maksa MobilePaylla',
-      },
-      mobilepay: {
-        pay: 'Maksa {amount} € — {name}',
-        fallback: 'MobilePay ei auennut automaattisesti — avaa sovellus manuaalisesti ja syötä summa {amount} € sekä puhelinnumero {phone}.',
       },
       home: {
         added: 'Viikkorahaa lisätty',
@@ -101,7 +96,6 @@ export const translations = {
           confirmDelete: 'Poistetaanko "{name}"?',
           editLabel: 'Muokkaa käyttäjää {name}',
           deleteLabel: 'Poista käyttäjä {name}',
-          phoneLabel: 'Puhelinnumero (MobilePay)',
         },
       },
       settings: {
@@ -190,7 +184,7 @@ export const translations = {
     choreHeaders: ['ID', 'Beskrivning', 'Värde', 'Visningsnamn'],
     bookingHeaders: ['Tidsstämpel', 'Syssel-ID', 'Beskrivning', 'Värde', 'Användare', 'Status', 'Godkänd av', 'Godkänd', 'E-post'],
     sumHeaders: ['Typ', 'Belopp'],
-    userHeaders: ['E-post', 'Namn', 'Roll', 'Telefon'],
+    userHeaders: ['E-post', 'Namn', 'Roll'],
     ui: {
       app: {
         tagline: 'För hushållssysslor och veckopeng',
@@ -218,11 +212,6 @@ export const translations = {
         taskHistory: 'Sysselhistorik',
         loading: 'Laddar...',
         refreshing: 'Uppdaterar...',
-        payWithMobilepay: '📱 Betala med MobilePay',
-      },
-      mobilepay: {
-        pay: 'Betala {amount} € — {name}',
-        fallback: 'MobilePay öppnades inte automatiskt — öppna appen manuellt och ange summan {amount} € samt telefonnummer {phone}.',
       },
       home: {
         added: 'Veckopeng tillagd',
@@ -278,7 +267,6 @@ export const translations = {
           confirmDelete: 'Ta bort "{name}"?',
           editLabel: 'Redigera användare {name}',
           deleteLabel: 'Ta bort användare {name}',
-          phoneLabel: 'Telefonnummer (MobilePay)',
         },
       },
       settings: {
@@ -367,7 +355,7 @@ export const translations = {
     choreHeaders: ['ID', 'Description', 'Value', 'Display Name'],
     bookingHeaders: ['Timestamp', 'Chore ID', 'Description', 'Value', 'User', 'Status', 'Approved By', 'Approved', 'Email'],
     sumHeaders: ['Type', 'Amount'],
-    userHeaders: ['Email', 'Name', 'Role', 'Phone'],
+    userHeaders: ['Email', 'Name', 'Role'],
     ui: {
       app: {
         tagline: 'Chore tracking and allowance management',
@@ -395,11 +383,6 @@ export const translations = {
         taskHistory: 'Chore History',
         loading: 'Loading...',
         refreshing: 'Refreshing...',
-        payWithMobilepay: '📱 Pay with MobilePay',
-      },
-      mobilepay: {
-        pay: 'Pay {amount} € — {name}',
-        fallback: 'MobilePay did not open automatically — open the app manually and enter amount {amount} € and phone number {phone}.',
       },
       home: {
         added: 'Chore added',
@@ -455,7 +438,6 @@ export const translations = {
           confirmDelete: 'Delete "{name}"?',
           editLabel: 'Edit user {name}',
           deleteLabel: 'Delete user {name}',
-          phoneLabel: 'Phone number (MobilePay)',
         },
       },
       settings: {

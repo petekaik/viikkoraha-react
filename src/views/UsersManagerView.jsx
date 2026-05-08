@@ -6,7 +6,7 @@ import { useUsers } from '../hooks/useUsers';
 import { useTranslation } from '../i18n/useTranslation';
 import NotificationBar from '../components/NotificationBar';
 
-const EMPTY_USER = { email: '', name: '', role: 'child', phone: '' };
+const EMPTY_USER = { email: '', name: '', role: 'child' };
 
 export default function UsersManager() {
   const { t } = useTranslation();
@@ -49,7 +49,7 @@ export default function UsersManager() {
 
   function startEdit(user) {
     setEditing(user);
-    setForm({ email: user.email, name: user.name, role: user.role, phone: user.phone || '' });
+    setForm({ email: user.email, name: user.name, role: user.role });
   }
 
   function handleField(field, value) {
@@ -78,7 +78,7 @@ export default function UsersManager() {
         // Replace existing user
         updated = users.map((u) =>
           u.email.toLowerCase() === editing.email.toLowerCase()
-            ? { email, name, role: userRole, phone: form.phone || '' }
+            ? { email, name, role: userRole }
             : u
         );
       } else {
@@ -88,7 +88,7 @@ export default function UsersManager() {
           setIsSaving(false);
           return;
         }
-        updated = [...users, { email, name, role: userRole, phone: form.phone || '' }];
+        updated = [...users, { email, name, role: userRole }];
       }
 
       await saveUsers(updated);
@@ -173,15 +173,6 @@ export default function UsersManager() {
           placeholder={t('ui.admin.users.namePlaceholder')}
           value={form.name}
           onChange={(e) => handleField('name', e.target.value)}
-          className="w-full rounded-lg bg-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 outline-none ring-1 ring-gray-600 focus:ring-blue-500"
-        />
-
-        <input
-          placeholder={t('ui.admin.users.phoneLabel')}
-          value={form.phone}
-          onChange={(e) => handleField('phone', e.target.value)}
-          type="tel"
-          autoComplete="tel"
           className="w-full rounded-lg bg-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 outline-none ring-1 ring-gray-600 focus:ring-blue-500"
         />
 

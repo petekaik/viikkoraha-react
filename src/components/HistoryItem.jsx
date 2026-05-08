@@ -1,5 +1,4 @@
 import { useTranslation } from '../i18n/useTranslation';
-import MobilePayButton from './MobilePayButton';
 
 export default function HistoryItem({
   booking,
@@ -10,23 +9,11 @@ export default function HistoryItem({
   isParent,
   onToggleExpand,
   isExpanded,
-  childrenMap,
 }) {
   const { t } = useTranslation();
   const isPending = booking.status === 'pending';
   const isPaid = booking.status === 'paid';
   const isRejected = booking.status === 'rejected';
-
-  // Resolve child's phone number for MobilePay
-  let childPhone = '';
-  let childName = '';
-  if (isParent && childrenMap && booking.userEmail) {
-    const child = childrenMap.get(booking.userEmail);
-    if (child) {
-      childPhone = child.phone || '';
-      childName = child.name || booking.userName || '';
-    }
-  }
 
   const date = booking.timestamp
     ? new Date(booking.timestamp).toLocaleDateString('fi-FI', {
@@ -105,28 +92,19 @@ export default function HistoryItem({
 
           {/* Pending: → paid or rejected (vaatii parent-roolin) */}
           {isPending && isParent && (
-            <div className="space-y-2">
-              <div className="flex gap-2 flex-wrap">
-                <button
-                  onClick={(e) => { e.stopPropagation(); onApprove?.(booking.rowIndex); }}
-                  className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 rounded-md text-white text-xs font-medium transition-colors"
-                >
-                  {t('ui.actions.approve')}
-                </button>
-                <button
-                  onClick={(e) => { e.stopPropagation(); onReject?.(booking.rowIndex); }}
-                  className="px-3 py-1.5 bg-red-700 hover:bg-red-600 rounded-md text-white text-xs font-medium transition-colors"
-                >
-                  {t('ui.actions.reject')}
-                </button>
-              </div>
-              {childPhone && (
-                <MobilePayButton
-                  amount={booking.value}
-                  phone={childPhone}
-                  childName={childName}
-                />
-              )}
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={(e) => { e.stopPropagation(); onApprove?.(booking.rowIndex); }}
+                className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 rounded-md text-white text-xs font-medium transition-colors"
+              >
+                {t('ui.actions.approve')}
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); onReject?.(booking.rowIndex); }}
+                className="px-3 py-1.5 bg-red-700 hover:bg-red-600 rounded-md text-white text-xs font-medium transition-colors"
+              >
+                {t('ui.actions.reject')}
+              </button>
             </div>
           )}
 
