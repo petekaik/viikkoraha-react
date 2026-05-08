@@ -1,15 +1,17 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from '../i18n/useTranslation';
 
 /**
- * MobilePay deep link button.
+ * MobilePay launcher.
  *
- * Opens MobilePay app via mobilepay:// deep link on click.
- * Parameters: amount (€) and recipient phone number are passed in the URL.
+ * Opens MobilePay app via bare mobilepay:// scheme and copies
+ * amount + phone number to clipboard for manual pasting.
  *
- * NOTE: This uses an undocumented URL scheme (mobilepay://send).
- * It may work on Finnish MobilePay but is NOT officially supported by Vipps MobilePay.
- * Test on your target device. If it stops working, fallback instructions are shown.
+ * NOTE: The old mobilepay://send?amount=X&phone=YYY parameterized
+ * deep link no longer works in the current Finnish MobilePay app (2026).
+ * The app opens but interprets the URL as a QR code scan, showing
+ * "Tuntematon QR-koodi" error. The bare scheme successfully launches
+ * the app, and we pre-copy the data for the user.
  *
  * @param {number} amount - Amount in euros
  * @param {string} phone - Recipient phone number (from Users sheet column D)
@@ -17,45 +19,33 @@ import { useTranslation } from '../i18n/useTranslation';
  */
 export default function MobilePayButton({ amount, phone, childName }) {
   const { t } = useTranslation();
-  const [fallbackShown, setFallbackShown] = useState(false);
-  const buttonRef = useRef(null);
-
-  // Detect if app opened successfully: if after 1.5s the page didn't lose focus, show fallback
-  useEffect(() => {
-    if (!fallbackShown) return;
-    // Don't auto-hide fallback — user must dismiss it
-  }, [fallbackShown]);
+  const [showGuide, setShowGuide] = useState(false);
 
   if (!phone || !amount) return null;
 
   const amountFormatted = amount.toFixed(2);
-  const deepLink = `mobilepay://send?amount=${amountFormatted}&phone=${phone}`;
 
-  function handleClick(e) {
-    // Let the browser handle the deep link directly from <a> href
-    // This is critical: the click must come from a real user gesture,
-    // not programmatic navigation, or the OS blocks the app-switch.
+  async function handleClick(e) {
+    // Copy amount + phone to clipboard before app switch
+    const clipboardText = `${phone} ${amountFormatted}€`;
+    try {
+      await navigator.clipboard.writeText(clipboardText);
+    } catch {
+      // Clipboard API may fail in insecure contexts — still proceed
+    }
 
-    // Set a timer to detect if we're still on the page (app didn't open)
-    const timer = setTimeout(() => {
-      setFallbackShown(true);
-    }, 1500);
+    // Show guide after a short delay (triggers if user returns to PWA)
+    // The app switch should clear the timer if successful, but in PWA
+    // context we show it when the user comes back
+    setTimeout(() => setShowGuide(true), 2000);
 
-    // Clean up if we navigate away (app opened)
-    window.addEventListener('blur', () => clearTimeout(timer), { once: true });
-    // Also clean up on pagehide/visibilitychange (iOS PWA)
-    const cleanup = () => clearTimeout(timer);
-    window.addEventListener('pagehide', cleanup, { once: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) cleanup();
-    }, { once: true });
+    // The <a> href="mobilepay://" handles the actual app launch from user gesture
   }
 
   return (
     <>
       <a
-        ref={buttonRef}
-        href={deepLink}
+        href="mobilepay://"
         onClick={handleClick}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-700 hover:bg-blue-600 rounded-lg text-white text-xs font-medium transition-colors no-underline"
         aria-label={t('ui.mobilepay.pay', { amount: amountFormatted, name: childName })}
@@ -64,19 +54,27 @@ export default function MobilePayButton({ amount, phone, childName }) {
         <span>{t('ui.dashboard.payWithMobilepay')}</span>
       </a>
 
-      {/* Fallback overlay: shown if app didn't open */}
-      {fallbackShown && (
+      {/* Guide overlay: shown when user returns (or tap to open manually) */}
+      {showGuide && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="mx-4 w-full max-w-sm rounded-2xl bg-gray-800 p-6 shadow-xl">
-            <p className="text-sm text-gray-300 mb-4">
-              {t('ui.mobilepay.fallback', {
-                amount: amountFormatted,
-                phone: phone,
-              })}
+          <div className="mx-4 w-full max-w-sm rounded-2xl bg-gray-800 p-6 shadow-xl space-y-4">
+            <div className="flex items-center gap-2 text-blue-400">
+              <span className="text-xl">📋</span>
+              <p className="text-sm font-medium text-white">{t('ui.mobilepay.clipboardTitle')}</p>
+            </div>
+
+            <div className="bg-gray-900 rounded-lg p-3 font-mono text-sm text-gray-300">
+              <p>📞 <span className="text-white font-semibold">{phone}</span></p>
+              <p>💰 <span className="text-white font-semibold">{amountFormatted} €</span></p>
+            </div>
+
+            <p className="text-xs text-gray-400">
+              {t('ui.mobilepay.instruction')}
             </p>
-            <div className="flex justify-end">
+
+            <div className="flex justify-end gap-2">
               <button
-                onClick={() => setFallbackShown(false)}
+                onClick={() => setShowGuide(false)}
                 className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
               >
                 OK
