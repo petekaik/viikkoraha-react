@@ -4,7 +4,7 @@ import { getISOWeek, formatWeekLabel } from '../utils/dateUtils';
 import { useLanguageStore } from '../stores/languageStore';
 import { useTranslation } from '../i18n/useTranslation';
 
-export default function HistoryList({ bookings, onApprove, onReject, onUnpay, onDelete, isParent, userName }) {
+export default function HistoryList({ bookings, onApprove, onReject, onUnpay, onDelete, isParent, userName, childrenMap }) {
   const [expandedItem, setExpandedItem] = useState(null);
   const { t } = useTranslation();
   const lang = useLanguageStore((s) => s.language);
@@ -59,6 +59,7 @@ export default function HistoryList({ bookings, onApprove, onReject, onUnpay, on
                 setExpandedItem(expandedItem === rowIndex ? null : rowIndex)
               }
               isExpanded={expandedItem === b.rowIndex}
+              childrenMap={childrenMap}
             />
           ))}
         </div>

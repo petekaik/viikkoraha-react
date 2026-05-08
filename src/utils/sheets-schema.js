@@ -5,7 +5,7 @@ export const BOOKINGS_RANGE = 'Bookings!A2:I';
 export const BOOKINGS_SHEET_RANGE = 'Bookings!A1:I';
 export const SUMS_RANGE = 'Sums!A2:B';
 export const SETTINGS_RANGE = 'Settings!A2:B';
-export const USERS_RANGE = 'Users!A2:C';
+export const USERS_RANGE = 'Users!A2:D';
 export const DEFAULT_SPREADSHEET_ID = '';
 
 export const CHORE_ICONS = {
@@ -47,7 +47,7 @@ export const BOOKINGS_HEADERS = [
   'UserEmail',
 ];
 export const SUMS_HEADERS = ['Type', 'Amount'];
-export const USERS_HEADERS = ['Email', 'Name', 'Role'];
+export const USERS_HEADERS = ['Email', 'Name', 'Role', 'Phone'];
 
 /**
  * Get default chores in the given language (fi/se/en).

@@ -30,7 +30,7 @@ export function useUsers() {
           const rows = res.result.values || [];
           return rows
             .filter((r) => r[0])
-            .map(([email, name, role]) => ({ email: email.trim(), name, role: role || 'child' }));
+            .map(([email, name, role, phone]) => ({ email: email.trim(), name, role: role || 'child', phone: phone?.trim() || '' }));
         } catch {
           return []; // sheet doesn't exist yet
         }
@@ -56,7 +56,7 @@ export function useUsers() {
         await window.gapi.client.sheets.spreadsheets.values.update(
           {
             spreadsheetId,
-            range: 'Users!A1:C1',
+            range: 'Users!A1:D1',
             valueInputOption: 'USER_ENTERED',
           },
           { values: [USERS_HEADERS] },
@@ -70,21 +70,21 @@ export function useUsers() {
     (users) =>
       call(async () => {
         await ensureUsersSheet();
-        const rows = users.map((u) => [u.email, u.name, u.role]);
+        const rows = users.map((u) => [u.email, u.name, u.role, u.phone || '']);
         // pad to avoid shrinking (and to clear stale data when list shrinks)
-        while (rows.length < 1) rows.push(['', '', '']);
+        while (rows.length < 1) rows.push(['', '', '', '']);
 
         // Clear entire data range to prevent stale rows when user list shrinks.
         // values.update only writes to its exact range — rows beyond it stay.
         await window.gapi.client.sheets.spreadsheets.values.clear({
           spreadsheetId,
-          range: 'Users!A2:C',
+          range: 'Users!A2:D',
         });
 
         await window.gapi.client.sheets.spreadsheets.values.update(
           {
             spreadsheetId,
-            range: 'Users!A2:C',
+            range: 'Users!A2:D',
             valueInputOption: 'USER_ENTERED',
           },
           { values: rows },
