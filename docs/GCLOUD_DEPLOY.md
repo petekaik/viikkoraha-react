@@ -20,7 +20,7 @@ Kun sovellus on **testing**-tilassa, vain sallitut testikäyttäjät (max 100) v
 | Kenttä | Arvo | Huomio |
 |---|---|---|
 | App name | **Viikkoraha** | Näkyy consent-näkymässä käyttäjälle |
-| User support email | `petteri.kaikkonen@gmail.com` | Oma sähköpostisi, johon käyttäjät voivat ottaa yhteyttä |
+| User support email | `oma.osoite@example.com` | Oma sähköpostisi, johon käyttäjät voivat ottaa yhteyttä |
 | App logo | Viikkoraha-ikoni (192×192 px PNG) | Ladattava erikseen, näkyy consent-näkymässä |
 
 **App domain — Authorized domains:**
@@ -127,6 +127,6 @@ jotta `settingsStore.js`:n oletusarvot toimivat.
 1. Repository → Settings → Secrets and variables → Actions → New repository secret
 2. Lisää:
    - `VITE_GOOGLE_CLIENT_ID` = `447744705396-r873fiunqg6fskcpvvtnladprsm5nami.apps.googleusercontent.com`
-   - `VITE_GOOGLE_API_KEY` = `AIzaSyBkWIiLMvJO0muQPJFLLYV8wn-fuVLPmFI`
+   - `VITE_GOOGLE_API_KEY` = `<selaimen API-avain>`
 
 CI-workflow injektoi nämä automaattisesti testikomennon ajaksi.
