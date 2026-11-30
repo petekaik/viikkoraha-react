@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     env: {
       VITE_GOOGLE_CLIENT_ID: process.env.VITE_TEST_CLIENT_ID || '447744705396-r873fiunqg6fskcpvvtnladprsm5nami.apps.googleusercontent.com',
-      VITE_GOOGLE_API_KEY: process.env.VITE_TEST_API_KEY || 'AIzaSyBkWIiLMvJO0muQPJFLLYV8wn-fuVLPmFI',
+      VITE_GOOGLE_API_KEY: process.env.VITE_TEST_API_KEY || 'test-api-key',
       VITE_DEFAULT_SPREADSHEET_ID: '',
     },
     environment: 'jsdom',

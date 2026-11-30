@@ -31,10 +31,10 @@ describe('authStore', () => {
   });
 
   it('setUser stores user object', () => {
-    useAuthStore.getState().setUser({ name: 'Matti', email: 'matti@test.fi', imageUrl: '' });
+    useAuthStore.getState().setUser({ name: 'Matti', email: 'matti@example.com', imageUrl: '' });
     expect(useAuthStore.getState().user).toEqual({
       name: 'Matti',
-      email: 'matti@test.fi',
+      email: 'matti@example.com',
       imageUrl: '',
     });
   });
