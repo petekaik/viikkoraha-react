@@ -1,19 +1,19 @@
 # Viikkoraha
 
-**Lasten viikkorahaseuranta Google Sheetsillä — React 19 PWA, asennettava mobiililaitteille.**
+**Lasten viikkorahaseuranta Google Sheetsillä, React 19 PWA, asennettava mobiililaitteille.**
 
 > **Esiasennettu sovellus käytettävissä:** [https://gitpages.morgeweb.com/viikkoraha](https://gitpages.morgeweb.com/viikkoraha)
 
 ## Ominaisuudet
 
-- **Google-kirjautuminen** — OAuth 2.0, jokainen perheenjäsen omalla tunnuksella
-- **Askareiden hallinta** — selaa, valitse ja kirjaa kotityöt yhdellä napautuksella
-- **Dashboard** — avoimet summat, tehtyjen töiden historia, maksukuittaus
-- **Automaattinen Google Sheets -synkronointi** — tiedot suoraan perheen omaan taulukkoon
-- **Uuden sheetin luonti** — "Luo uusi" -nappi generoi valmiin Viikkoraha-taulukon
-- **PWA** — asennettavissa iOS/Android-kotivalikkoon, splash screen, faviconit
-- **Tumma teema** — Tailwind CSS 4, responsiivinen (puhelin → tabletti)
-- **Täysin staattinen** — ei backend-palvelinta, hostattavissa GitHub Pages/Netlify/VPS
+- **Google-kirjautuminen**: OAuth 2.0, jokainen perheenjäsen omalla tunnuksella
+- **Askareiden hallinta**: selaa, valitse ja kirjaa kotityöt yhdellä napautuksella
+- **Dashboard**: avoimet summat, tehtyjen töiden historia, maksukuittaus
+- **Automaattinen Google Sheets -synkronointi**: tiedot suoraan perheen omaan taulukkoon
+- **Uuden sheetin luonti**: "Luo uusi" -nappi generoi valmiin Viikkoraha-taulukon
+- **PWA**: asennettavissa iOS/Android-kotivalikkoon, splash screen, faviconit
+- **Tumma teema**: Tailwind CSS 4, responsiivinen (puhelin → tabletti)
+- **Täysin staattinen**: ei backend-palvelinta, hostattavissa GitHub Pages/Netlify/VPS
 
 ## Tekninen arkkitehtuuri
 
@@ -29,7 +29,7 @@
 | Testaus | Vitest + Testing Library |
 | PWA | Service Worker, Web Manifest, iOS splash screenit |
 
-Sovellus on **full client-side** — kaikki API-kutsut menevät suoraan selaimesta Google Cloudiin. Ei Node-backendiä, ei tietokantaa.
+Sovellus on **full client-side**: kaikki API-kutsut menevät suoraan selaimesta Google Cloudiin. Ei Node-backendiä, ei tietokantaa.
 
 ## Asennus
 
@@ -51,14 +51,14 @@ Sovellus tarvitsee Google Cloud -projektin, jossa on aktivoitu **kaksi API:a**, 
 
 #### 2. Aktivoi tarvittavat API:t
 
-Molemmat API:t on aktivoitava **erikseen** — Sheets API:n aktivointi ei automaattisesti aktivoi Drive API:a.
+Molemmat API:t on aktivoitava **erikseen**: Sheets API:n aktivointi ei automaattisesti aktivoi Drive API:a.
 
 | API | Linkki aktivointiin | Käyttötarkoitus |
 |-----|-------------------|-----------------|
 | **Google Sheets API** | [Aktivoi Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) | Askareiden luku/kirjoitus, yhteenvedot |
 | **Google Drive API** | [Aktivoi Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) | Käyttäjän omien taulukoiden listaus alasvetovalikkoon |
 
-> ⚠️ **Ilman Drive API:n aktivointia** taulukkovalikko ei toimi — näkyviin tulee virhe "Drive API has not been used in project".
+> ⚠️ **Ilman Drive API:n aktivointia** taulukkovalikko ei toimi: näkyviin tulee virhe "Drive API has not been used in project".
 
 #### 3. Luo OAuth 2.0 -asiakastunnus
 
@@ -99,7 +99,7 @@ Molemmat API:t on aktivoitava **erikseen** — Sheets API:n aktivointi ei automa
 
 ```bash
 npm install
-cp .env.example .env   # valinnainen — VITE_GOOGLE_CLIENT_ID:n voi syöttää sovelluksessa
+cp .env.example .env   # valinnainen: VITE_GOOGLE_CLIENT_ID:n voi syöttää sovelluksessa
 npm run dev             # http://localhost:5173
 ```
 
@@ -125,7 +125,7 @@ npm run preview        # Esikatselu paikallisesti
 2. ⚙️-kuvake → **Asetukset**
 3. Syötä Google Client ID (`.apps.googleusercontent.com`)
 4. Syötä API-avain (`AIzaSy...`)
-5. Syötä Spreadsheet ID — tai klikkaa **"Luo uusi"** generoidaksesi valmiin taulukon
+5. Syötä Spreadsheet ID, tai klikkaa **"Luo uusi"** generoidaksesi valmiin taulukon
 6. Tallenna
 7. Kirjaudu Google-tililläsi
 8. Aloita askareiden kirjaus
@@ -207,13 +207,13 @@ viikkoraha/
 
 ## Tunnettuja rajoituksia
 
-- Ei offline-tukea — vaatii nettiyhteyden Google Sheets API:a varten
+- Ei offline-tukea: vaatii nettiyhteyden Google Sheets API:a varten
 - Ei monen käyttäjän reaaliaikaista synkronointia (Sheets API:n luonne)
 - Vaatii Google-tilin kirjautumiseen
 
 ## Lisenssi
 
-MIT — vapaasti jaettavissa ja muokattavissa.
+MIT, vapaasti jaettavissa ja muokattavissa.
 
 ---
 
